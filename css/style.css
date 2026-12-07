@@ -495,7 +495,7 @@ body {
      text wordmark, as on the sample's header.
    .info-card: white card on light sections (chemicals list).
    .faq-item: white cards on the light FAQ section, navy questions
-     (the Dec 4 Kennedy card pattern, this page's palette).
+     (the Dec 4 card pattern, this page's palette).
    .why-points: spacing now that the Why section is text-only
      (no media column — the sample supplies no team/attorney photo).
    ============================================================ */
@@ -545,3 +545,27 @@ body {
 }
 .faq-item p { margin: 0; color: #333333; }
 .faq .center { margin-top: 28px; }
+
+/* ============================================================
+   Hero image (added Dec 7, 2026) — Denver Airport pattern.
+   The figure is a direct child of .hero-inner, after the form
+   card in the DOM. On desktop it sits in the left column below
+   the headline and copy (grid-column 1, row 2) while the form
+   card spans both rows on the right. On mobile the grid stacks
+   to one column, so the DOM order puts the image BELOW the form
+   and keeps the form near the top. Wide 16:9 crop:
+   images/hair-relaxer-hero-wide.webp (1254x705); the full
+   portrait is images/hair-relaxer-hero.webp.
+   ============================================================ */
+.hero-image { margin: 0; }
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 901px) {
+  .hero-image { grid-column: 1; grid-row: 2; }
+  .hero-form { grid-column: 2; grid-row: 1 / span 2; }
+}

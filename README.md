@@ -49,10 +49,35 @@ The hero is LIGHT (off-white with the sample's salon photo faded under a light o
 - No filing-deadline date anywhere — the sample gives none, so the Time Limits section is general (state + diagnosis date). No date invented.
 - The FAQ states plainly there are no hair relaxer settlements as of Aug 2024; the J&J $6.48B talc settlement is quoted as the sample states it (a talc example, not a hair relaxer figure).
 
+## Dec 7 update — hero image (from the user's files)
+
+Built from the user's updated files (`index-c3f01282.html`, `style-f1942ce2.css`),
+which replace the Dec 7 morning delivery. His edits, kept as-is:
+
+- Header logo is now the firm's image: `images/NILF-logo.webp` (370px wide).
+  The file itself is NOT in this folder — he holds it; include it in `images/`
+  when deploying, or the header logo will be broken.
+- The hero trust badges (Free Consultation / 100% Confidential / No Fee
+  Unless We Win) were removed.
+- The MTAA form embed script was removed — `.form-frame` is now an empty
+  placeholder. The form card, form fix, pixel, and CIPA block are untouched.
+  Until a form is placed there, the hero shows a tall empty white card
+  (the `.form-frame` 520px floor). The hair-relaxer multi-step form
+  (`multi-step-form-hair-relaxer/`) or the MTAA embed can be wired in.
+
+Hero image, added in the Denver Airport pattern: the uploaded portrait
+(`Resilient_Portrait_in_Infusion_Care.png`, a woman in a headscarf resting
+in an infusion chair) as a wide 16:9 crop, `images/hair-relaxer-hero-wide.webp`
+(1254×705, top-anchored so the headscarf stays intact and the face sits
+upper-middle). It sits in the left column below the headline and copy on
+desktop (the form card spans both rows on the right) and below the form on
+mobile, so the form stays near the top. The full portrait is kept as
+`images/hair-relaxer-hero.webp`. Stylesheet bumped to `css/style.css?v=2`.
+
 ## Open items / placeholders
 
 - **Form placeholder:** the MTAA embed is the generic framework form (formId 18). A hair-relaxer-specific multi-step form config (diagnosis, products used, years of use, etc., in the same pattern as the tobacco/Heltzer/overtime configs) can be built once the questions are confirmed — the embed stays in place until a lead endpoint is wired.
-- **Logo:** the header uses a text wordmark (no logo file was supplied). Drop the firm's logo image in to replace it; the sample's logo is a dark-navy US map icon with a gold swoosh beside the wordmark.
+- **Logo:** the header now uses the firm's logo image `images/NILF-logo.webp` (his file — include it in `images/` when deploying).
 - **Hero background:** the sample's own salon photo — https://nationalinjurylawfirm.com/wp-content/uploads/2024/08/hair-relaxer.webp — used as the faded hero background (a Black woman hairstylist straightening a client's hair). Swap the URL in `.section-parallax` to change it.
 - **Parallax backgrounds:** the Qualify, About, Time Limits, and closing-CTA bands use `YOUR-IMAGE-URL-HERE` placeholders (the sample supplies no image for them).
 - **Why section:** text-only — the sample supplies no team or attorney photo. A photo can be added in the Why section if the firm provides one.
