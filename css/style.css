@@ -568,4 +568,5 @@ body {
 @media (min-width: 901px) {
   .hero-image { grid-column: 1; grid-row: 2; }
   .hero-form { grid-column: 2; grid-row: 1 / span 2; }
+  .nomobile {display: none;}
 }
