@@ -223,6 +223,7 @@ src="https://www.facebook.com/tr?id=1795677287554149&ev=ViewContent&noscript=1"
     // Which snippet this page has pasted, so a lead whose events look wrong can
     // be traced to a landing page that needs re-copying.
     clicks.mtaa_v = "3";
+    clicks.mtaa_ce = "1";
     // The last six are Facebook's campaign, adset and ad ids in both spellings
     // the ad templates use. An Unbounce page carries them as hidden inputs; a
     // native form has none, so the landing URL is the only place they exist and
@@ -237,8 +238,8 @@ src="https://www.facebook.com/tr?id=1795677287554149&ev=ViewContent&noscript=1"
   function trackLead(outcome) {
     if (blocked() || typeof window.fbq !== "function") return;
     try {
-      window.fbq("track", "Lead", {}, { eventID: eventId });
-      if (outcome === "fql") window.fbq("trackCustom", "QualifiedLead", {}, { eventID: eventId + "_q" });
+      window.fbq("trackCustom", "FormComplete", {}, { eventID: eventId });
+      if (outcome === "fql") window.fbq("trackCustom", "CriteriaMet", {}, { eventID: eventId + "_q" });
     } catch (_) {
       // A broken host pixel must never reach the lander or the form.
     }
@@ -250,6 +251,11 @@ src="https://www.facebook.com/tr?id=1795677287554149&ev=ViewContent&noscript=1"
     try {
       for (var index = 0; index < events.length; index += 1) {
         var entry = events[index];
+        if (entry.name === "Lead" || entry.name === "QualifiedLead") {
+          var names = {"Lead":"FormComplete","QualifiedLead":"CriteriaMet"};
+          window.fbq("trackCustom", names[entry.name], {}, { eventID: eventId + entry.suffix });
+          continue;
+        }
         var data = entry.name === "Purchase" ? { value: value, currency: currency } : {};
         window.fbq(entry.standard ? "track" : "trackCustom", entry.name, data, { eventID: eventId + entry.suffix });
       }
